@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Fendi Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    font-family: Helvetica, Arial, sans-serif;
+    color:#111;
+    background:#fff;
+    scroll-behavior:smooth;
+  }
+
+  nav{
+    position:sticky;
+    top:0;
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    padding:14px;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+    letter-spacing:1.5px;
+    z-index:10;
+  }
+
+  nav a{
+    text-decoration:none;
+    color:#111;
+  }
+
+  section{
+    padding:90px 20px;
+    max-width:900px;
+    margin:auto;
+  }
+
+  .center{text-align:center;}
+
+  /* HERO */
+  .hero h1{
+    font-size:44px;
+    letter-spacing:3px;
+    margin-bottom:10px;
+    animation: fadeUp 1.2s ease;
+  }
+
+  .hero p{
+    color:#777;
+    animation: fadeUp 1.6s ease;
+  }
+
+  /* CARDS */
+  .grid{
+    display:grid;
+    gap:20px;
+  }
+
+  .card{
+    border:1px solid #eee;
+    padding:22px;
+    transition: all 0.35s ease;
+    background:white;
+    opacity:0;
+    transform: translateY(30px);
+  }
+
+  .card:hover{
+    transform: translateY(-6px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  .btn{
+    display:inline-block;
+    padding:12px 20px;
+    background:#111;
+    color:white;
+    text-decoration:none;
+    margin-top:12px;
+    transition:0.3s;
+  }
+
+  .btn:hover{
+    opacity:0.7;
+  }
+
+  .muted{
+    color:#777;
+    font-size:14px;
+  }
+
+  /* FADE ANIMATION */
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .reveal.active{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#course">COURSE</a>
+  <a href="#case">VIOLIN CASE</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero center">
+  <h1>FENDI STUDIO</h1>
+  <p>Violin Education × Professional Instruments</p>
+</section>
+
+<!-- COURSE -->
+<section id="course" class="reveal">
+  <h2>🎼 COURSE</h2>
+  <p class="muted">系統化小提琴訓練</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>初級課程</h3>
+      <p>基礎姿勢 / 音準 / 入門曲目</p>
+      <p><b>NT$1199</b></p>
+      <a class="btn" href="https://line.me/">預約</a>
+    </div>
+
+    <div class="card">
+      <h3>中級課程</h3>
+      <p>結構分析 / 詮釋 / 技術整合</p>
+      <p><b>NT$1499</b></p>
+      <a class="btn" href="https://line.me/">預約</a>
+    </div>
+
+    <div class="card">
+      <h3>專業級課程</h3>
+      <p>舞台表現 / 比賽準備 / 音樂深化</p>
+      <p><b>NT$1999</b></p>
+      <a class="btn" href="https://line.me/">預約</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE -->
+<section id="case" class="reveal">
+  <h2>🎻 VIOLIN CASE</h2>
+  <p class="muted">專業演奏級琴盒</p>
+
+  <div class="card">
+    <h3>牛皮專業琴盒</h3>
+    <p>義大利牛皮 × 高密度抗震結構 × 極簡設計</p>
+
+    <ul class="muted">
+      <li>輕量化設計</li>
+      <li>長途移動保護</li>
+      <li>高級工藝質感</li>
+    </ul>
+
+    <p><b>NT$38,000</b></p>
+
+    <a class="btn" href="https://line.me/">詢價 / 預訂</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="center reveal">
+  <h2>CONTACT</h2>
+  <p class="muted">課程 / 琴盒 / 合作洽詢</p>
+
+  <a class="btn" href="https://line.me/">聯絡 Fendi</a>
+</section>
+
+<!-- SCROLL REVEAL JS -->
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+
+  window.addEventListener('scroll', () => {
+    for(let i=0;i<reveals.length;i++){
+      const windowHeight = window.innerHeight;
+      const elementTop = reveals[i].getBoundingClientRect().top;
+      const elementVisible = 120;
+
+      if(elementTop < windowHeight - elementVisible){
+        reveals[i].classList.add('active');
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
